@@ -1,5 +1,4 @@
 import React from 'react';
-// ফিগমা থেকে আইকনটি এক্সপোর্ট করে এখানে ইমপোর্ট করুন
 import Frame226_4 from '../assets/Frame 226 (4).png';
 
 const Proprietary = () => {
@@ -27,56 +26,64 @@ const Proprietary = () => {
   ];
 
   return (
-    <section className="bg-white py-24 px-6">
-      <div className="max-w-[1100px] mx-auto">
+    /* ফিগমা অনুযায়ী মেইন সেকশন প্যাডিং এবং উইডথ ১০৫৮ পিক্সেল */
+    <section className="w-full bg-white py-10 px-6 flex justify-center border-t border-gray-50">
+      <div className="max-w-[1058px] w-full">
 
-        {/* Header - */}
-        <div className="text-center mb-24">
-          <span className="bg-[#B33B0E] text-white text-[10px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest inline-block mb-6">
+        {/* হেডার সেকশন - ফিগমা অনুযায়ী বাম পাশে অ্যালাইন করা হয়েছে */}
+        <div className="mb-24 text-left">
+          <span className="bg-[#9F2D00] text-white text-[12px] font-bold px-4 py-1.5 rounded-[6px] uppercase tracking-widest inline-block mb-6">
             On-Demand Digital Team
           </span>
-          <h2 className="text-[48px] font-extrabold text-[#1A1A1A] leading-tight">
-            The Proprietary <span className="text-[#B33B0E]">Engine</span>
+          <h2 className="text-[48px] font-black text-[#1C1917] leading-tight mb-6">
+            The Proprietary <span className="text-[#CA3500]">Engine</span>
           </h2>
-          <p className="text-[#666666] text-[18px] mt-4 max-w-2xl mx-auto">
+          <p className="text-[#6B7280] text-[18px] max-w-[640px] font-medium leading-relaxed">
             Our 4-Step Lifecycle designed to eliminate the gap between your product and your market.
           </p>
+          {/* ফিগমা অনুযায়ী হালকা ডিভাইডার লাইন */}
+          <div className="w-20 h-[2px] bg-[#CA3500] mt-8 opacity-30"></div>
         </div>
 
-        {/* Steps Zig-Zag Layout - */}
-        <div className="space-y-16 relative">
+        {/* স্টেপস গ্রিড - জিক-জ্যাক লেআউট */}
+        <div className="flex flex-col gap-[64px] relative">
           {steps.map((item, index) => (
             <div
               key={index}
-              className={`flex flex-col md:flex-row items-center justify-between gap-10 ${
+              className={`flex flex-col md:flex-row items-center gap-16 ${
                 index % 2 !== 0 ? "md:flex-row-reverse" : ""
               }`}
             >
-              {/* Text Content */}
-              <div className="flex-1 max-w-[480px]">
-                <span className="text-[#B33B0E] font-bold text-[24px] uppercase tracking-widest block mb-4">
+              {/* টেক্সট কন্টেন্ট পার্ট */}
+              <div className="flex-1 text-left">
+                <span className="text-[#CA3500] font-black text-[24px] uppercase tracking-tighter block mb-2">
                   {item.step}
                 </span>
-                <h3 className="text-[28px] font-bold text-[#1A1A1A] mb-5">
+                <h3 className="text-[28px] font-bold text-[#1C1917] mb-5 leading-tight">
                   {item.title}
                 </h3>
-                <p className="text-[#666666] text-[16px] leading-relaxed">
+                <p className="text-[#6B7280] text-[16px] leading-[1.7] font-medium">
                   {item.desc}
                 </p>
               </div>
 
-              {/* Icon Side with Connecting Line - */}
+              {/* আইকন ও কানেক্টিং লাইন পার্ট */}
               <div className="flex-1 flex items-center justify-center relative">
-                {/* Connecting Line (Horizontal) */}
-                <div className="absolute w-[80%] h-[1px] bg-[#EEEEEE] -z-10 hidden md:block"></div>
 
-                {/* Circle Box Design */}
-                <div className="w-[160px] h-[160px] bg-[#FFF8F5] rounded-full border border-[#FFE8E0] flex items-center justify-center">
-                  <div className="w-[120px] h-[120px] bg-[#FFF1EB] rounded-full flex items-center justify-center shadow-inner">
+                {/* হরাইজন্টাল কানেক্টিং লাইন (শুধুমাত্র ডেস্কটপে) */}
+                <div className="absolute w-[80%] h-[1px] bg-gray-200 -z-10 hidden md:block">
+                    <div className={`absolute top-1/2 -translate-y-1/2 w-2 h-2 bg-gray-400 rounded-full ${
+                        index % 2 === 0 ? "right-0" : "left-0"
+                    }`}></div>
+                </div>
+
+                {/* সার্কেল ডিজাইন - ফিগমা অনুযায়ী সফট কালার */}
+                <div className="w-[180px] h-[180px] bg-[#FFF8F5] rounded-full flex items-center justify-center border border-[#FFE8E0]">
+                  <div className="w-[130px] h-[130px] bg-[#FFF1EB] rounded-full flex items-center justify-center shadow-inner transition-transform duration-500 hover:scale-105">
                     <img
-                      src={Frame226_4} // প্রতিটি ধাপের জন্য আলাদা আইকন ব্যবহার করতে চাইলে এখানে item.icon ব্যবহার করুন
+                      src={Frame226_4}
                       alt="step icon"
-                      className="w-10 h-10 object-contain opacity-70"
+                      className="w-12 h-12 object-contain opacity-60"
                     />
                   </div>
                 </div>

@@ -1,6 +1,4 @@
 import React from 'react';
-
-// Images
 import logo1 from '../assets/logo1.png';
 import logo2 from '../assets/logo2.png';
 import logo3 from '../assets/logo3.png';
@@ -15,6 +13,7 @@ import Frame226_4 from '../assets/Frame 226 (4).png';
 import Frame226_5 from '../assets/Frame 226 (5).png';
 
 const LogoCloud = () => {
+  // statsData ডিফাইন করা হলো এরর ফিক্স করার জন্য
   const statsData = [
     { logo: logo1, icon: Frame226, count: "3,200+", label: "Teams onboarded" },
     { logo: logo2, icon: Frame226_1, count: "80+", label: "Integrations" },
@@ -27,50 +26,29 @@ const LogoCloud = () => {
   ];
 
   return (
-    <section className="w-full bg-[#FCFCFC] py-20">
-      <div className="max-w-[1440px] mx-auto px-10">
-
-        {/* Grid Container */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-x-8 gap-y-14">
-
+    <section className="w-full bg-[#FCFCFC] py-[40px] flex justify-center border-b border-gray-50">
+      <div className="max-w-[1276px] w-full px-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-x-6 gap-y-12 items-start">
           {statsData.map((item, index) => (
-            <div
-              key={index}
-              className="flex flex-col items-start"
-            >
-
-              {/* Logo Section - Hover effect applied directly to image */}
-              <div className="h-12 flex items-center mb-10">
+            <div key={index} className="flex flex-col items-center text-center group">
+              <div className="h-10 w-full flex items-center justify-center mb-10">
                 <img
                   src={item.logo}
                   alt="Logo"
-                  className="h-8 w-auto object-contain opacity-30 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 cursor-pointer"
+                  className="h-6 w-auto object-contain opacity-40 grayscale group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-300"
                 />
               </div>
 
-              {/* Icon + Text Section (Side by Side) */}
-              <div className="flex items-start gap-3">
-                <img
-                  src={item.icon}
-                  alt="icon"
-                  className="w-5 h-5 mt-1 opacity-90"
-                />
-
-                <div className="flex flex-col">
-                  <h3 className="text-[19px] font-bold text-[#1A1A1A] leading-none mb-1 tracking-tight">
-                    {item.count}
-                  </h3>
-                  <p className="text-[11px] text-[#8C8C8C] font-medium leading-tight whitespace-nowrap">
-                    {item.label}
-                  </p>
+              <div className="flex items-start gap-2 justify-center w-full">
+                <img src={item.icon} alt="icon" className="w-4 h-4 mt-1" />
+                <div className="flex flex-col text-left">
+                  <h3 className="text-[18px] font-bold text-[#1C1917] leading-none mb-1.5">{item.count}</h3>
+                  <p className="text-[10px] text-[#8E8E8E] font-bold uppercase tracking-wider">{item.label}</p>
                 </div>
               </div>
-
             </div>
           ))}
-
         </div>
-
       </div>
     </section>
   );

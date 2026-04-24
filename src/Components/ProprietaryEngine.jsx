@@ -1,6 +1,4 @@
 import React from "react";
-
-// ⚠️ file name exact match রাখো
 import shopifyIcon from "../assets/Frame 226 (4).png";
 import contentIcon from "../assets/Frame 226 (1).png";
 import socialIcon from "../assets/Frame 226 (5).png";
@@ -25,57 +23,54 @@ const features = [
 
 const ThreeCards = () => {
   return (
-    <section className="">
-      <div className="max-w-6xl mx-auto px-6">
+    /* ফিগমা অনুযায়ী ওপরের গ্যাপ ঠিক করতে -mt-20 এবং py-12 ব্যবহার করা হয়েছে */
+    <section className="w-full  flex justify-center pb-20 -mt-16 relative z-10">
+      <div className="max-w-[1276px] w-full px-6">
 
-        {/* Header */}
-        <div className="text-center mb-16">
-          <span className="bg-[#9F2D00] text-white text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest">
-            On-Demand Digital Team
-          </span>
+        {/* মেইন কন্টেইনার - ফিগমা অনুযায়ী উইডথ ১২৭৬ এবং হাইট ফ্লেক্সিবল (Hug) করা হয়েছে */}
+        <div className="  px-8 md:px-16  ">
 
-          <h2 className="text-3xl md:text-4xl font-bold text-[#1A1A1A] mt-6">
-            What makes TeamMeer different?
-          </h2>
+          {/* Header Section */}
+          <div className="text-center mb-12">
+            <span className="bg-[#9F2D00] text-white text-[12px] font-bold px-4 py-1.5 rounded-[6px] uppercase tracking-widest inline-block mb-6">
+              On-Demand Digital Team
+            </span>
 
-          <p className="text-gray-500 mt-4 max-w-xl mx-auto">
-            We've stripped away the unnecessary to focus on what matters: your growth.
-          </p>
-        </div>
+            <h2 className="text-[32px] md:text-[40px] font-black text-[#1C1917] leading-tight mb-4">
+              What makes TeamMeer different?
+            </h2>
 
-        {/* Cards */}
-        <div className="grid md:grid-cols-3 gap-6">
-          {features.map((item, index) => (
-            <div
-              key={index}
-              className="group bg-[#FCF8F3] rounded-2xl p-6 cursor-pointer
-                         transition-all duration-300
-                         hover:-translate-y-2 hover:shadow-xl hover:bg-white"
-            >
-              {/* Icon */}
-              <div className="w-12 h-12 bg-[#9F2D00] rounded-lg flex items-center justify-center mb-5
-                              transition-all duration-300
-                              group-hover:scale-110 group-hover:rotate-6">
-                <img src={item.icon} alt="icon" className="w-6 h-6" />
+            <p className="text-[#6B7280] text-[16px] max-w-2xl mx-auto leading-relaxed font-medium">
+              We've stripped away the unnecessary to focus on what matters: your growth.
+            </p>
+          </div>
+
+          {/* Cards Grid - ফিগমা অনুযায়ী ৪৮ পিক্সেল গ্যাপ */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {features.map((item, index) => (
+              <div
+                key={index}
+                className="bg-[#F9F7F5] rounded-[24px] p-8 transition-all duration-300 hover:bg-white hover:shadow-lg border border-transparent hover:border-[#F3F0E9]"
+              >
+                {/* Icon */}
+                <div className="w-12 h-12 mb-6">
+                  <img src={item.icon} alt="icon" className="w-full h-full object-contain" />
+                </div>
+
+                {/* Title */}
+                <h3 className="text-[18px] font-bold text-[#1C1917] mb-3">
+                  {item.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-[#6B7280] text-[14px] leading-relaxed font-medium">
+                  {item.desc}
+                </p>
               </div>
+            ))}
+          </div>
 
-              {/* Title */}
-              <h3 className="text-lg font-bold text-[#1A1A1A] mb-3
-                             transition-colors duration-300
-                             group-hover:text-[#9F2D00]">
-                {item.title}
-              </h3>
-
-              {/* Description */}
-              <p className="text-gray-600 text-sm leading-relaxed
-                            transition-colors duration-300
-                            group-hover:text-gray-700">
-                {item.desc}
-              </p>
-            </div>
-          ))}
         </div>
-
       </div>
     </section>
   );
